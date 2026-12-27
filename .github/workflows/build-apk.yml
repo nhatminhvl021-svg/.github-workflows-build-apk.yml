@@ -293,7 +293,7 @@ jobs:
             }
           }
 
-          private fun saveContacts(context: Context, list: List<ContactItem>) {
+                    private fun saveContacts(context: Context, list: List<ContactItem>) {
             val arr = JSONArray()
             list.forEach {
               arr.put(JSONObject().apply {
@@ -303,6 +303,7 @@ jobs:
             context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit().putString(KEY_CONTACTS, arr.toString()).apply()
           }
           EOF
+
 
       - name: Generate gradle wrapper if missing
         run: |
